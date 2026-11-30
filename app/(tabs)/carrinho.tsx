@@ -71,18 +71,21 @@ export default function Carrinho() {
             {items.map((item) => {
               const hasVaseText = item.name.includes(' | com Vaso');
               const cleanName = item.name.replace(' | com Vaso', '');
+              
+              // ✨ Lógica de navegação corrigida
               const productId = item.id.replace('-vase', '');
+              const targetRoute = item.type === 'custom_bouquet' 
+                ? '/monte-bouquet' 
+                : `/produto/${productId}`;
 
               return (
                 <View key={item.id} style={styles.itemCard}>
                   
-                  {/* ✨ ÁREA CLICÁVEL (Imagem + Textos) ✨ */}
+                  {/* ÁREA CLICÁVEL (Imagem + Textos) */}
                   <TouchableOpacity 
                     style={{ flexDirection: 'row', flex: 1 }}
                     activeOpacity={0.7}
-                    onPress={() => {
-                      router.push(`/produto/${productId}`);
-                    }}
+                    onPress={() => router.push(targetRoute as any)}
                   >
                     <Image source={item.image} style={styles.itemImage} />
                     <View style={styles.itemInfo}>

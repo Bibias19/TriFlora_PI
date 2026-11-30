@@ -67,7 +67,6 @@ export default function MonteBouquet() {
     const totalStems = Object.values(quantities).reduce((acc, qty) => acc + qty, 0);
     
     if (step === 1 && totalStems < 2) {
-      // ✨ Abre o modal estilizado em vez do Alert padrão
       setIsWarningModalVisible(true);
       return;
     }
@@ -241,7 +240,7 @@ export default function MonteBouquet() {
       </TouchableOpacity>
 
       <TouchableOpacity style={[styles.packagingCard, selectedPackaging === 'premium' && styles.packagingCardActive]} onPress={() => setSelectedPackaging('premium')}>
-        <MaterialIcons name="auto-awesome" size={24} color={theme.colors.sunflower} />
+        <MaterialIcons name="card-giftcard" size={24} color={theme.colors.primary} />
         <View style={{ flex: 1, marginLeft: 12 }}>
           <Text style={styles.packagingName}>Caixa Premium com Laço</Text>
           <Text style={styles.packagingDesc}>A experiência completa</Text>
@@ -352,13 +351,13 @@ export default function MonteBouquet() {
         )}
       </View>
 
-      {/* ✨ MODAL DE AVISO ESTILIZADO */}
+      {/* MODAL DE AVISO ESTILIZADO */}
       <Modal visible={isWarningModalVisible} transparent animationType="fade">
         <View style={styles.modalOverlay}>
           <View style={styles.warningModalCard}>
             
             <View style={styles.warningIconCircle}>
-              <MaterialIcons name="local-florist" size={32} color={theme.colors.primary} />
+              <MaterialIcons name="local-florist" size={32} color={theme.colors.error} />
             </View>
             
             <Text style={styles.warningEyebrow}>ATENÇÃO</Text>
@@ -700,7 +699,7 @@ const styles = StyleSheet.create({
   },
   foliageCardActive: {
     borderColor: theme.colors.primary,
-    backgroundColor: theme.colors.surfaceContainer,
+    backgroundColor: theme.colors.surface, 
   },
   foliageImage: {
     width: 60,
@@ -731,9 +730,9 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderColor: 'transparent',
   },
-  packagingCardActive: {
+   packagingCardActive: {
     borderColor: theme.colors.primary,
-    backgroundColor: theme.colors.surfaceContainer,
+    backgroundColor: theme.colors.surface, 
   },
   packagingName: {
     fontFamily: theme.fonts.bodyBold,
@@ -788,7 +787,7 @@ const styles = StyleSheet.create({
   },
   finishButton: {
     flexDirection: 'row',
-    backgroundColor: theme.colors.secondary,
+    backgroundColor: theme.colors.primary,
     height: 48,
     paddingHorizontal: 24,
     borderRadius: 24,
@@ -818,19 +817,19 @@ const styles = StyleSheet.create({
     borderRadius: 32,
     padding: 24,
     alignItems: 'center',
-    borderWidth: 1,
-    borderColor: theme.colors.border,
+    borderWidth: 2,
+    borderColor: theme.colors.error,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.15,
     shadowRadius: 12,
     elevation: 8,
   },
-  warningIconCircle: {
+ warningIconCircle: {
     width: 64,
     height: 64,
     borderRadius: 32,
-    backgroundColor: theme.colors.primaryFixed,
+    backgroundColor: 'rgba(186, 26, 26, 0.1)', 
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: 16,
@@ -838,14 +837,13 @@ const styles = StyleSheet.create({
   warningEyebrow: {
     fontFamily: theme.fonts.bodyBold,
     fontSize: 10,
-    color: theme.colors.secondary,
+    color: theme.colors.error, 
     letterSpacing: 1.5,
     marginBottom: 6,
   },
   warningTitle: {
     fontFamily: theme.fonts.title,
     fontSize: 22,
-    color: theme.colors.primary,
     textAlign: 'center',
     marginBottom: 10,
   },
@@ -857,11 +855,11 @@ const styles = StyleSheet.create({
     lineHeight: 22,
     marginBottom: 24,
   },
-  warningButton: {
+ warningButton: {
     width: '100%',
     height: 48,
     borderRadius: 24,
-    backgroundColor: theme.colors.primary,
+    backgroundColor: theme.colors.error, 
     justifyContent: 'center',
     alignItems: 'center',
   },
