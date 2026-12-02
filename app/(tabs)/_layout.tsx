@@ -2,7 +2,6 @@ import { Tabs } from 'expo-router';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Image, StyleSheet } from 'react-native';
 import { theme } from '../../theme';
-import { localImages } from '../../data/localImages'; // ✨ Importando o localImages
 
 export default function TabLayout() {
   return (
@@ -38,8 +37,7 @@ export default function TabLayout() {
           title: 'Perfil',
           tabBarIcon: ({ focused }) => (
             <Image 
-              // ✨ CORREÇÃO AQUI: Usando o localImages que já mapeia a foto da Sofia
-              source={localImages.specialist} 
+              source={require('../../assets/avatar_sofia.png')}
               style={[
                 styles.avatarIcon, 
                 { borderColor: focused ? theme.colors.primary : 'transparent' }

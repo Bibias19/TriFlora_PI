@@ -211,8 +211,8 @@ const styles = StyleSheet.create({
   },
   flowerBackground: {
     position: 'absolute',
-    top: 75,          
-    right: -32,       // ✨ DESLOCADO 4% PARA A DIREITA (era -25)
+    top: 65,          // ✨ SUBIDO (era 75)
+    right: -32,       
     zIndex: 0,
   },
   vipHeader: { 

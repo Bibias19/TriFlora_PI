@@ -1,25 +1,17 @@
-import React from 'react';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Image, Alert } from 'react-native';
+import React, { useState } from 'react';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Image, Modal } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { theme } from '../../theme';
 import { Header } from '../../components/Header';
 
 export default function Perfil() {
-  
-  const handleLogout = () => {
-    Alert.alert(
-      "Sair da conta",
-      "Você tem certeza que deseja sair?",
-      [
-        { text: "Cancelar", style: "cancel" },
-        { 
-          text: "Sair", 
-          style: "destructive",
-          onPress: () => router.replace('/login') 
-        }
-      ]
-    );
+  // ✨ Estado para controlar o Modal de Logout
+  const [isLogoutModalVisible, setIsLogoutModalVisible] = useState(false);
+
+  const handleLogoutConfirm = () => {
+    setIsLogoutModalVisible(false);
+    router.replace('/login'); 
   };
 
   return (
@@ -43,7 +35,6 @@ export default function Perfil() {
           <Text style={styles.name}>Sofia Albuquerque</Text>
           <Text style={styles.email}>sofia.albuquerque@email.com</Text>
           
-          {/* Badge que leva para o Clube TF */}
           <TouchableOpacity style={styles.tierBadge} onPress={() => router.push('/clube-tf')}>
             <MaterialIcons name="workspace-premium" size={16} color={theme.colors.primary} />
             <Text style={styles.tierText}>MEMBRO TRIFLORA OURO</Text>
@@ -131,12 +122,48 @@ export default function Perfil() {
         </TouchableOpacity>
 
         {/* Botão Sair */}
-        <TouchableOpacity style={styles.logoutButton} onPress={handleLogout}>
+        <TouchableOpacity style={styles.logoutButton} onPress={() => setIsLogoutModalVisible(true)}>
           <MaterialIcons name="logout" size={20} color={theme.colors.error} />
           <Text style={styles.logoutText}>Sair da conta</Text>
         </TouchableOpacity>
 
       </ScrollView>
+
+      {/* ✨ MODAL DE LOGOUT ESTILIZADO */}
+      <Modal visible={isLogoutModalVisible} transparent animationType="fade">
+        <View style={styles.modalOverlay}>
+          <View style={styles.modalContent}>
+            
+            <View style={styles.modalIconCircle}>
+              <MaterialIcons name="logout" size={32} color={theme.colors.error} />
+            </View>
+            
+            <Text style={styles.modalEyebrow}>ATENÇÃO</Text>
+            <Text style={styles.modalTitle}>Sair da conta</Text>
+            <Text style={styles.modalMessage}>
+              Tem certeza que deseja sair? Você precisará fazer login novamente para acessar seus pedidos e favoritos.
+            </Text>
+
+            <View style={styles.modalActions}>
+              <TouchableOpacity 
+                style={styles.cancelButton} 
+                onPress={() => setIsLogoutModalVisible(false)}
+              >
+                <Text style={styles.cancelButtonText}>Cancelar</Text>
+              </TouchableOpacity>
+
+              <TouchableOpacity 
+                style={styles.confirmButton} 
+                onPress={handleLogoutConfirm}
+              >
+                <Text style={styles.confirmButtonText}>Sair</Text>
+              </TouchableOpacity>
+            </View>
+
+          </View>
+        </View>
+      </Modal>
+
     </View>
   );
 }
@@ -179,4 +206,17 @@ const styles = StyleSheet.create({
 
   logoutButton: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(186, 26, 26, 0.1)', paddingVertical: 16, borderRadius: theme.radius.md },
   logoutText: { fontFamily: theme.fonts.bodyBold, fontSize: 14, color: theme.colors.error, marginLeft: 8 },
+
+  // ✨ ESTILOS DO MODAL DE LOGOUT
+  modalOverlay: { flex: 1, backgroundColor: 'rgba(28, 38, 30, 0.6)', justifyContent: 'center', alignItems: 'center', padding: 24 },
+  modalContent: { width: '100%', maxWidth: 340, backgroundColor: theme.colors.surface, borderRadius: 32, padding: 24, alignItems: 'center', borderWidth: 2, borderColor: theme.colors.error },
+  modalIconCircle: { width: 64, height: 64, borderRadius: 32, backgroundColor: 'rgba(186, 26, 26, 0.1)', justifyContent: 'center', alignItems: 'center', marginBottom: 16 },
+  modalEyebrow: { fontFamily: theme.fonts.bodyBold, fontSize: 10, color: theme.colors.error, letterSpacing: 1.5, marginBottom: 6 },
+  modalTitle: { fontFamily: theme.fonts.title, fontSize: 22, color: theme.colors.primary, textAlign: 'center', marginBottom: 10 },
+  modalMessage: { fontFamily: theme.fonts.body, fontSize: 14, color: theme.colors.textSecondary, textAlign: 'center', lineHeight: 22, marginBottom: 24 },
+  modalActions: { flexDirection: 'row', width: '100%', justifyContent: 'space-between', gap: 12 },
+  cancelButton: { flex: 1, height: 48, borderRadius: 24, backgroundColor: theme.colors.surfaceContainer, justifyContent: 'center', alignItems: 'center' },
+  cancelButtonText: { fontFamily: theme.fonts.bodyBold, fontSize: 14, color: theme.colors.primary },
+  confirmButton: { flex: 1, height: 48, borderRadius: 24, backgroundColor: theme.colors.error, justifyContent: 'center', alignItems: 'center' },
+  confirmButtonText: { fontFamily: theme.fonts.bodyBold, fontSize: 14, color: theme.colors.white },
 });

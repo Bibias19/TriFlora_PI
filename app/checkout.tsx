@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import {
+import { 
   View, Text, StyleSheet, ScrollView, Image, TouchableOpacity,
-  Modal, TextInput, KeyboardAvoidingView, Platform, ActivityIndicator
+  Modal, TextInput, KeyboardAvoidingView, Platform, ActivityIndicator 
 } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { router } from 'expo-router';
@@ -99,37 +99,37 @@ const buildPixCode = (amount: number) => {
 };
 
 export default function Checkout() {
-  const {
-    items,
-    subtotal,
-    clearCart,
-    hasVase,
-    vasePrice,
-    couponApplied,
-    couponDiscount,
+  const { 
+    items, 
+    subtotal, 
+    clearCart, 
+    hasVase, 
+    vasePrice, 
+    couponApplied, 
+    couponDiscount, 
     finalTotal,
     removeItem,
   } = useCart();
 
   // ---- Estados gerais ----
   const [paymentMethod, setPaymentMethod] = useState<'card' | 'pix'>('card');
-
+  
   const [addresses, setAddresses] = useState<Address[]>(INITIAL_ADDRESSES);
   const [selectedAddressId, setSelectedAddressId] = useState<string>(INITIAL_ADDRESSES[0].id);
   const selectedAddress = addresses.find(a => a.id === selectedAddressId) || addresses[0];
 
   const [cards, setCards] = useState<Card[]>([INITIAL_CARD]);
   const [selectedCardId, setSelectedCardId] = useState<string>(INITIAL_CARD.id);
-
+  
   // Controle de modais
   const [isAddressModalOpen, setIsAddressModalOpen] = useState(false);
-  const [isAddressFormOpen, setIsAddressFormOpen] = useState(false);
+  const [isAddressFormOpen, setIsAddressFormOpen] = useState(false); 
   const [isCardModalOpen, setIsCardModalOpen] = useState(false);
   const [isPixModalOpen, setIsPixModalOpen] = useState(false);
   const [deliveryPeriod, setDeliveryPeriod] = useState<'morning' | 'afternoon'>('morning');
-
+  
   const [notice, setNotice] = useState<CheckoutNotice | null>(null);
-
+  
   // ---- Formulário de endereço ----
   const [editingAddressId, setEditingAddressId] = useState<string | null>(null);
   const [formTitle, setFormTitle] = useState('');
@@ -140,7 +140,7 @@ export default function Checkout() {
   const [formNumber, setFormNumber] = useState('');
   const [formComplement, setFormComplement] = useState('');
   const [isLoadingCep, setIsLoadingCep] = useState(false);
-
+  
   // ---- Formulário de cartão ----
   const [cardNumber, setCardNumber] = useState('');
   const [cardName, setCardName] = useState('');
@@ -151,7 +151,7 @@ export default function Checkout() {
   const discount = paymentMethod === 'pix' ? finalTotal * 0.05 : 0;
   const total = Math.max(0, finalTotal - discount);
   const pixCode = buildPixCode(total);
-
+  
   const formatPrice = (value: number) => `R$ ${value.toFixed(2).replace('.', ',')}`;
 
   const showNotice = (
@@ -208,13 +208,13 @@ export default function Checkout() {
       showNotice('Atenção', 'Preencha o CEP, número, rua e cidade.');
       return;
     }
-
+    
     const fullStreet = `${formStreet}, ${formNumber}${formComplement ? ` - ${formComplement}` : ''}${formNeighborhood ? ` - ${formNeighborhood}` : ''}`;
     const formattedCep = `CEP ${formCep.slice(0, 5)}-${formCep.slice(5)}`;
-
+    
     if (editingAddressId) {
-      setAddresses(prev => prev.map(addr =>
-        addr.id === editingAddressId
+      setAddresses(prev => prev.map(addr => 
+        addr.id === editingAddressId 
           ? { ...addr, title: formTitle || 'Endereço', street: fullStreet, city: formCity, cep: formattedCep }
           : addr
       ));
@@ -229,7 +229,7 @@ export default function Checkout() {
       setAddresses(prev => [...prev, newAddress]);
       setSelectedAddressId(newAddress.id);
     }
-
+    
     setFormTitle(''); setFormCep(''); setFormStreet(''); setFormNeighborhood(''); setFormCity(''); setFormNumber(''); setFormComplement('');
     setEditingAddressId(null);
     setIsAddressFormOpen(false);
@@ -243,7 +243,7 @@ export default function Checkout() {
     setFormNumber('');
     setFormComplement('');
     setFormNeighborhood('');
-
+    
     setEditingAddressId(address.id);
     setIsAddressModalOpen(false);
     setIsAddressFormOpen(true);
@@ -267,7 +267,7 @@ export default function Checkout() {
       },
       {
         kind: 'confirm-delete',
-        onCancel: () => { }
+        onCancel: () => {}
       }
     );
   };
@@ -349,9 +349,9 @@ export default function Checkout() {
   return (
     <View style={styles.mainContainer}>
       <Header showBackButton />
-
+      
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
-
+        
         {/* Stepper */}
         <View style={styles.stepperContainer}>
           <View style={styles.stepRow}>
@@ -397,7 +397,7 @@ export default function Checkout() {
             <MaterialIcons name="schedule" size={20} color={theme.colors.primary} />
             <Text style={styles.cardTitle}>Data & Horário</Text>
           </View>
-
+          
           <TouchableOpacity
             style={deliveryPeriod === 'morning' ? styles.deliveryOptionActive : styles.deliveryOption}
             onPress={() => setDeliveryPeriod('morning')}
@@ -435,7 +435,7 @@ export default function Checkout() {
           </View>
 
           {cards.map(card => (
-            <TouchableOpacity
+            <TouchableOpacity 
               key={card.id}
               style={[styles.paymentOption, paymentMethod === 'card' && selectedCardId === card.id && styles.paymentOptionActive]}
               onPress={() => { setPaymentMethod('card'); setSelectedCardId(card.id); }}
@@ -456,7 +456,7 @@ export default function Checkout() {
             <Text style={styles.addCardText}>Adicionar novo cartão</Text>
           </TouchableOpacity>
 
-          <TouchableOpacity
+          <TouchableOpacity 
             style={[styles.paymentOption, paymentMethod === 'pix' && styles.paymentOptionActive]}
             onPress={() => setPaymentMethod('pix')}
           >
@@ -480,39 +480,39 @@ export default function Checkout() {
             <Text style={styles.cardTitle}>Itens Selecionados</Text>
             <Text style={styles.itemCount}>{items.length} itens</Text>
           </View>
-
+          
           {items.map((item) => {
             const hasVaseText = item.name.includes(' | com Vaso');
             const cleanName = item.name.replace(' | com Vaso', '');
             const productId = item.id.replace('-vase', '');
 
             return (
-              <View
-                key={item.id}
+              <View 
+                key={item.id} 
                 style={styles.checkoutItemCard}
               >
-
-                <TouchableOpacity
+                
+                <TouchableOpacity 
                   style={styles.checkoutItemClickable}
                   onPress={() => {
                     if (item.type === 'custom_bouquet') {
-                      router.push('/monte-bouquet'); // 
+                      router.push('/monte-bouquet');
                     } else {
                       router.push(`/produto/${productId}`);
                     }
                   }}
                 >
                   <Image source={item.image} style={styles.checkoutItemImage} />
-
+                  
                   <View style={styles.checkoutItemInfo}>
                     <View style={styles.checkoutItemTag}>
                       <Text style={styles.checkoutItemTagText}>
                         {item.type === 'custom_bouquet' ? 'Monte seu Bouquet' : 'Assinatura'}
                       </Text>
                     </View>
-
+                    
                     <Text style={styles.checkoutItemName}>{cleanName}</Text>
-
+                    
                     {hasVaseText && (
                       <View style={styles.vaseTag}>
                         <MaterialIcons name="coffee" size={10} color={theme.colors.white} />
@@ -538,12 +538,12 @@ export default function Checkout() {
         {/* Resumo */}
         <View style={styles.card}>
           <Text style={styles.cardTitle}>Resumo dos Valores</Text>
-
+          
           <View style={styles.summaryRow}>
             <Text style={styles.summaryLabel}>Subtotal dos botânicos</Text>
             <Text style={styles.summaryValue}>{formatPrice(subtotal)}</Text>
           </View>
-
+          
           <View style={styles.summaryRow}>
             <Text style={styles.summaryLabel}>Frete de Ateliê</Text>
             <Text style={styles.summaryValueFree}>Grátis</Text>
@@ -571,7 +571,7 @@ export default function Checkout() {
           )}
 
           <View style={styles.divider} />
-
+          
           <View style={styles.totalRow}>
             <View>
               <Text style={styles.totalLabel}>Total</Text>
@@ -614,8 +614,8 @@ export default function Checkout() {
 
             <ScrollView showsVerticalScrollIndicator={false}>
               {addresses.map(addr => (
-                <TouchableOpacity
-                  key={addr.id}
+                <TouchableOpacity 
+                  key={addr.id} 
                   style={[styles.addressOption, selectedAddressId === addr.id && styles.addressOptionActive]}
                   onPress={() => {
                     setSelectedAddressId(addr.id);
@@ -623,10 +623,10 @@ export default function Checkout() {
                   }}
                 >
                   <View style={styles.addressOptionLeft}>
-                    <MaterialIcons
-                      name={selectedAddressId === addr.id ? "radio-button-checked" : "radio-button-unchecked"}
-                      size={24}
-                      color={selectedAddressId === addr.id ? theme.colors.primary : theme.colors.textOutline}
+                    <MaterialIcons 
+                      name={selectedAddressId === addr.id ? "radio-button-checked" : "radio-button-unchecked"} 
+                      size={24} 
+                      color={selectedAddressId === addr.id ? theme.colors.primary : theme.colors.textOutline} 
                     />
                     <View style={{ marginLeft: 12, flex: 1 }}>
                       <Text style={styles.addressOptionTitle}>{addr.title}</Text>
@@ -634,7 +634,7 @@ export default function Checkout() {
                       <Text style={styles.addressOptionText}>{addr.city} • {addr.cep}</Text>
                     </View>
                   </View>
-
+                  
                   <View style={styles.addressActions}>
                     <TouchableOpacity style={styles.actionButton} onPress={() => handleEditAddress(addr)}>
                       <MaterialIcons name="edit" size={20} color={theme.colors.primary} />
@@ -646,8 +646,8 @@ export default function Checkout() {
                 </TouchableOpacity>
               ))}
 
-              <TouchableOpacity
-                style={styles.addAddressButton}
+              <TouchableOpacity 
+                style={styles.addAddressButton} 
                 onPress={() => {
                   setFormTitle(''); setFormCep(''); setFormStreet(''); setFormNeighborhood(''); setFormCity(''); setFormNumber(''); setFormComplement(''); setEditingAddressId(null);
                   setIsAddressModalOpen(false);
@@ -664,8 +664,8 @@ export default function Checkout() {
 
       {/* ---- MODAL: FORMULÁRIO DE ENDEREÇO (NOVO OU EDITAR) ---- */}
       <Modal visible={isAddressFormOpen} transparent animationType="slide">
-        <KeyboardAvoidingView
-          style={styles.modalOverlay}
+        <KeyboardAvoidingView 
+          style={styles.modalOverlay} 
           behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         >
           <View style={styles.modalContent}>
@@ -677,30 +677,30 @@ export default function Checkout() {
             </View>
 
             <ScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
-
+              
               <Text style={styles.inputLabel}>Apelido do Local</Text>
-              <TextInput
-                style={styles.input}
-                value={formTitle}
-                onChangeText={setFormTitle}
-                placeholder="Ex: Casa, Trabalho"
+              <TextInput 
+                style={styles.input} 
+                value={formTitle} 
+                onChangeText={setFormTitle} 
+                placeholder="Ex: Casa, Trabalho" 
                 placeholderTextColor={theme.colors.textOutline}
               />
 
               <Text style={styles.inputLabel}>CEP</Text>
               <View style={{ flexDirection: 'row', gap: 8 }}>
-                <TextInput
-                  style={[styles.input, { flex: 1 }]}
-                  value={formCep}
-                  onChangeText={(text) => setFormCep(text.replace(/\D/g, '').slice(0, 8))}
-                  placeholder="00000000"
+                <TextInput 
+                  style={[styles.input, { flex: 1 }]} 
+                  value={formCep} 
+                  onChangeText={(text) => setFormCep(text.replace(/\D/g, '').slice(0, 8))} 
+                  placeholder="00000000" 
                   placeholderTextColor={theme.colors.textOutline}
                   keyboardType="numeric"
                   maxLength={8}
                   onBlur={handleSearchCep}
                 />
-                <TouchableOpacity
-                  style={styles.cepSearchButton}
+                <TouchableOpacity 
+                  style={styles.cepSearchButton} 
                   onPress={handleSearchCep}
                   disabled={isLoadingCep}
                 >
@@ -716,53 +716,53 @@ export default function Checkout() {
               )}
 
               <Text style={styles.inputLabel}>Rua</Text>
-              <TextInput
-                style={styles.input}
-                value={formStreet}
-                onChangeText={setFormStreet}
-                placeholder="Ex: Alameda das Hortênsias"
+              <TextInput 
+                style={styles.input} 
+                value={formStreet} 
+                onChangeText={setFormStreet} 
+                placeholder="Ex: Alameda das Hortênsias" 
                 placeholderTextColor={theme.colors.textOutline}
               />
 
               <View style={{ flexDirection: 'row', gap: 12 }}>
                 <View style={{ flex: 1 }}>
                   <Text style={styles.inputLabel}>Número</Text>
-                  <TextInput
-                    style={styles.input}
-                    value={formNumber}
-                    onChangeText={setFormNumber}
-                    placeholder="123"
+                  <TextInput 
+                    style={styles.input} 
+                    value={formNumber} 
+                    onChangeText={setFormNumber} 
+                    placeholder="123" 
                     placeholderTextColor={theme.colors.textOutline}
-                    keyboardType="numeric"
+                    keyboardType="numeric" 
                   />
                 </View>
                 <View style={{ flex: 1 }}>
                   <Text style={styles.inputLabel}>Complemento</Text>
-                  <TextInput
-                    style={styles.input}
-                    value={formComplement}
-                    onChangeText={setFormComplement}
-                    placeholder="Ex: Apto 42"
+                  <TextInput 
+                    style={styles.input} 
+                    value={formComplement} 
+                    onChangeText={setFormComplement} 
+                    placeholder="Ex: Apto 42" 
                     placeholderTextColor={theme.colors.textOutline}
                   />
                 </View>
               </View>
 
               <Text style={styles.inputLabel}>Bairro</Text>
-              <TextInput
-                style={styles.input}
-                value={formNeighborhood}
-                onChangeText={setFormNeighborhood}
-                placeholder="Ex: Jardins"
+              <TextInput 
+                style={styles.input} 
+                value={formNeighborhood} 
+                onChangeText={setFormNeighborhood} 
+                placeholder="Ex: Jardins" 
                 placeholderTextColor={theme.colors.textOutline}
               />
 
               <Text style={styles.inputLabel}>Cidade - Estado</Text>
-              <TextInput
-                style={styles.input}
-                value={formCity}
-                onChangeText={setFormCity}
-                placeholder="Ex: São Paulo - SP"
+              <TextInput 
+                style={styles.input} 
+                value={formCity} 
+                onChangeText={setFormCity} 
+                placeholder="Ex: São Paulo - SP" 
                 placeholderTextColor={theme.colors.textOutline}
               />
 
@@ -776,8 +776,8 @@ export default function Checkout() {
 
       {/* ---- MODAL: ADICIONAR CARTÃO ---- */}
       <Modal visible={isCardModalOpen} transparent animationType="slide">
-        <KeyboardAvoidingView
-          style={styles.modalOverlay}
+        <KeyboardAvoidingView 
+          style={styles.modalOverlay} 
           behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         >
           <View style={styles.modalContent}>
@@ -790,53 +790,53 @@ export default function Checkout() {
 
             <ScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
               <Text style={styles.inputLabel}>Número do cartão</Text>
-              <TextInput
-                style={styles.input}
-                value={cardNumber}
-                onChangeText={(text) => setCardNumber(text.replace(/\D/g, '').slice(0, 19))}
-                placeholder="0000 0000 0000 0000"
+              <TextInput 
+                style={styles.input} 
+                value={cardNumber} 
+                onChangeText={(text) => setCardNumber(text.replace(/\D/g, '').slice(0, 19))} 
+                placeholder="0000 0000 0000 0000" 
                 placeholderTextColor={theme.colors.textOutline}
                 keyboardType="numeric"
                 maxLength={19}
               />
 
               <Text style={styles.inputLabel}>Nome impresso no cartão</Text>
-              <TextInput
-                style={styles.input}
-                value={cardName}
-                onChangeText={setCardName}
-                placeholder="Como está no cartão"
+              <TextInput 
+                style={styles.input} 
+                value={cardName} 
+                onChangeText={setCardName} 
+                placeholder="Como está no cartão" 
                 placeholderTextColor={theme.colors.textOutline}
-                autoCapitalize="characters"
+                autoCapitalize="characters" 
               />
 
               <View style={{ flexDirection: 'row', gap: 12 }}>
                 <View style={{ flex: 1 }}>
                   <Text style={styles.inputLabel}>Validade</Text>
-                  <TextInput
-                    style={styles.input}
-                    value={cardExpiry}
+                  <TextInput 
+                    style={styles.input} 
+                    value={cardExpiry} 
                     onChangeText={(text) => {
                       const digits = text.replace(/\D/g, '').slice(0, 4);
                       setCardExpiry(digits.length > 2 ? `${digits.slice(0, 2)}/${digits.slice(2)}` : digits);
-                    }}
-                    placeholder="MM/AA"
+                    }} 
+                    placeholder="MM/AA" 
                     placeholderTextColor={theme.colors.textOutline}
                     keyboardType="numeric"
-                    maxLength={5}
+                    maxLength={5} 
                   />
                 </View>
                 <View style={{ flex: 1 }}>
                   <Text style={styles.inputLabel}>CVV</Text>
-                  <TextInput
-                    style={styles.input}
-                    value={cardCvv}
-                    onChangeText={(text) => setCardCvv(text.replace(/\D/g, '').slice(0, 4))}
-                    placeholder="123"
+                  <TextInput 
+                    style={styles.input} 
+                    value={cardCvv} 
+                    onChangeText={(text) => setCardCvv(text.replace(/\D/g, '').slice(0, 4))} 
+                    placeholder="123" 
                     placeholderTextColor={theme.colors.textOutline}
-                    keyboardType="numeric"
-                    maxLength={4}
-                    secureTextEntry
+                    keyboardType="numeric" 
+                    maxLength={4} 
+                    secureTextEntry 
                   />
                 </View>
               </View>
@@ -866,9 +866,9 @@ export default function Checkout() {
               </Text>
 
               <View style={styles.qrContainer}>
-                <QRCode
-                  value={pixCode}
-                  size={200}
+                <QRCode 
+                  value={pixCode} 
+                  size={200} 
                   color={theme.colors.primary}
                   backgroundColor={theme.colors.white}
                 />
@@ -911,26 +911,28 @@ export default function Checkout() {
       >
         <View style={styles.noticeOverlay}>
           <View style={[
-            styles.noticeCard,
+            styles.noticeCard, 
             notice?.kind === 'success' && styles.successNoticeCard,
             notice?.kind === 'confirm-delete' && styles.deleteNoticeCard
           ]}>
             <View style={[
-              styles.noticeIcon,
+              styles.noticeIcon, 
               notice?.kind === 'success' && styles.successNoticeIcon,
               notice?.kind === 'confirm-delete' && styles.deleteNoticeIcon
             ]}>
               <MaterialIcons
                 name={
-                  notice?.kind === 'success' ? 'local-florist' :
-                    notice?.kind === 'confirm-delete' ? 'delete-forever' : 'spa'
+                  notice?.kind === 'success' ? 'local-florist' : 
+                  notice?.kind === 'confirm-delete' ? 'delete-forever' : 'spa'
                 }
                 size={notice?.kind === 'success' ? 38 : notice?.kind === 'confirm-delete' ? 32 : 30}
+                // ✨ COR DO ÍCONE DE SUCESSO ALTERADA PARA ROXO (LAVENDER)
                 color={
-                  notice?.kind === 'success' ? theme.colors.floralPink :
-                    notice?.kind === 'confirm-delete' ? theme.colors.error : theme.colors.primary
+                  notice?.kind === 'success' ? theme.colors.white : 
+                  notice?.kind === 'confirm-delete' ? theme.colors.error : theme.colors.primary
                 }
               />
+    
             </View>
             {notice?.kind === 'success' && (
               <Text style={styles.noticeEyebrow}>COM CARINHO, TRIFLORA</Text>
@@ -946,7 +948,7 @@ export default function Checkout() {
                 <Text style={styles.noticeAmount}>{notice.amount}</Text>
               </View>
             )}
-
+            
             <View style={styles.noticeActions}>
               {notice?.kind === 'confirm-delete' && (
                 <TouchableOpacity
@@ -960,7 +962,7 @@ export default function Checkout() {
 
               <TouchableOpacity
                 style={[
-                  styles.noticeButton,
+                  styles.noticeButton, 
                   notice?.kind === 'success' && styles.successNoticeButton,
                   notice?.kind === 'confirm-delete' && styles.deleteNoticeButton,
                   notice?.kind === 'confirm-delete' && { flex: 1, marginLeft: 8, marginTop: 0 }
@@ -983,7 +985,7 @@ export default function Checkout() {
 const styles = StyleSheet.create({
   mainContainer: { flex: 1, backgroundColor: theme.colors.background },
   scrollContent: { paddingBottom: 100, paddingHorizontal: theme.spacing.margin },
-
+  
   stepperContainer: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', backgroundColor: theme.colors.surfaceContainer, padding: 12, borderRadius: theme.radius.md, marginTop: 8, marginBottom: 16 },
   stepRow: { flexDirection: 'row', alignItems: 'center' },
   stepActive: { width: 24, height: 24, borderRadius: 12, backgroundColor: theme.colors.primary, justifyContent: 'center', alignItems: 'center' },
@@ -1025,13 +1027,12 @@ const styles = StyleSheet.create({
   addCardText: { fontFamily: theme.fonts.bodyBold, fontSize: 12, color: theme.colors.primary, marginLeft: 6 },
 
   itemCount: { fontFamily: theme.fonts.body, fontSize: 12, color: theme.colors.textOutline },
-
-  // --- ESTILOS DO CARD DE ITEM (MODO BRANCO, SEM CONTORNO) ---
-  checkoutItemCard: {
-    flexDirection: 'row',
-    backgroundColor: theme.colors.surface,
-    borderRadius: theme.radius.md,
-    padding: 12,
+  
+  checkoutItemCard: { 
+    flexDirection: 'row', 
+    backgroundColor: theme.colors.surface, 
+    borderRadius: theme.radius.md, 
+    padding: 12, 
     marginBottom: 12,
     alignItems: 'center',
   },
@@ -1039,67 +1040,67 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flex: 1,
   },
-  checkoutItemImage: {
-    width: 80,
-    height: 80,
-    borderRadius: theme.radius.sm,
-    marginRight: 12
+  checkoutItemImage: { 
+    width: 80, 
+    height: 80, 
+    borderRadius: theme.radius.sm, 
+    marginRight: 12 
   },
-  checkoutItemInfo: {
-    flex: 1,
-    justifyContent: 'center',
+  checkoutItemInfo: { 
+    flex: 1, 
+    justifyContent: 'center', 
   },
-  checkoutItemTag: {
-    backgroundColor: theme.colors.primaryFixed,
-    alignSelf: 'flex-start',
-    paddingHorizontal: 6,
-    paddingVertical: 2,
-    borderRadius: 4,
-    marginBottom: 4
+  checkoutItemTag: { 
+    backgroundColor: theme.colors.primaryFixed, 
+    alignSelf: 'flex-start', 
+    paddingHorizontal: 6, 
+    paddingVertical: 2, 
+    borderRadius: 4, 
+    marginBottom: 4 
   },
-  checkoutItemTagText: {
-    fontFamily: theme.fonts.bodyBold,
-    fontSize: 9,
-    color: theme.colors.primary
+  checkoutItemTagText: { 
+    fontFamily: theme.fonts.bodyBold, 
+    fontSize: 9, 
+    color: theme.colors.primary 
   },
-  checkoutItemName: {
-    fontFamily: theme.fonts.title,
-    fontSize: 16,
+  checkoutItemName: { 
+    fontFamily: theme.fonts.title, 
+    fontSize: 16, 
     color: theme.colors.primary,
     marginBottom: 2,
   },
-  itemQty: {
-    fontFamily: theme.fonts.body,
-    fontSize: 12,
-    color: theme.colors.textSecondary,
-    marginBottom: 4
+  itemQty: { 
+    fontFamily: theme.fonts.body, 
+    fontSize: 12, 
+    color: theme.colors.textSecondary, 
+    marginBottom: 4 
   },
-  checkoutItemPrice: {
-    fontFamily: theme.fonts.bodyBold,
-    fontSize: 16,
-    color: theme.colors.primary
+  checkoutItemPrice: { 
+    fontFamily: theme.fonts.bodyBold, 
+    fontSize: 16, 
+    color: theme.colors.primary 
   },
-  checkoutItemActions: {
-    justifyContent: 'center',
-    alignItems: 'center',
-    paddingLeft: 8,
+  checkoutItemActions: { 
+    justifyContent: 'center', 
+    alignItems: 'center', 
+    paddingLeft: 8, 
   },
-
-  vaseTag: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: theme.colors.terracotta,
-    alignSelf: 'flex-start',
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    borderRadius: 10,
-    marginTop: 4,
-    marginBottom: 2
+  
+  vaseTag: { 
+    flexDirection: 'row', 
+    alignItems: 'center', 
+    backgroundColor: theme.colors.terracotta, 
+    alignSelf: 'flex-start', 
+    paddingHorizontal: 8, 
+    paddingVertical: 3, 
+    borderRadius: 10, 
+    marginTop: 4, 
+    marginBottom: 2 
   },
-  vaseTagText: {
-    fontFamily: theme.fonts.bodyBold,
-    fontSize: 8,
-    color: theme.colors.white,
+  vaseTagText: { 
+    fontFamily: theme.fonts.bodyBold, 
+    fontSize: 8, 
+    color: theme.colors.white, 
     marginLeft: 4,
     letterSpacing: 0.5
   },
@@ -1142,24 +1143,30 @@ const styles = StyleSheet.create({
 
   noticeOverlay: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 24, backgroundColor: 'rgba(28, 38, 30, 0.48)' },
   noticeCard: { width: '100%', maxWidth: 380, alignItems: 'center', backgroundColor: theme.colors.surface, padding: 24, borderRadius: 32, borderWidth: 1, borderColor: theme.colors.border, elevation: 8 },
-  successNoticeCard: { backgroundColor: '#FFF2F5', borderColor: theme.colors.floralPink, borderWidth: 2 },
-  deleteNoticeCard: { backgroundColor: '#FFF5F5', borderColor: theme.colors.error, borderWidth: 2 },
+  
+  // ✨ FUNDO DO MODAL DE SUCESSO ALTERADO PARA ROXO CLARO
+  successNoticeCard: { backgroundColor: '#F4F0F8', borderColor: theme.colors.lavender, borderWidth: 2 }, 
+  
+  deleteNoticeCard: { backgroundColor: '#FFF5F5', borderColor: theme.colors.error, borderWidth: 2 }, 
   noticeIcon: { width: 56, height: 56, justifyContent: 'center', alignItems: 'center', backgroundColor: theme.colors.primaryFixed, borderRadius: 28, marginBottom: 14 },
-  successNoticeIcon: { width: 76, height: 76, borderRadius: 38, marginBottom: 12, position: 'relative' },
-  deleteNoticeIcon: { backgroundColor: 'rgba(186, 26, 26, 0.1)' },
-  noticeEyebrow: { fontFamily: theme.fonts.bodyBold, fontSize: 10, letterSpacing: 1, color: theme.colors.secondary, marginBottom: 6 },
+  successNoticeIcon: { backgroundColor: theme.colors.lavender, width: 76, height: 76, borderRadius: 38, marginBottom: 12, position: 'relative' },
+  deleteNoticeIcon: { backgroundColor: 'rgba(186, 26, 26, 0.1)' }, 
+  noticeEyebrow: { fontFamily: theme.fonts.bodyBold, fontSize: 10, letterSpacing: 1, color: theme.colors.lavender, marginBottom: 6 },
   noticeTitle: { fontFamily: theme.fonts.title, fontSize: 21, color: theme.colors.primary, textAlign: 'center' },
   noticeMessage: { fontFamily: theme.fonts.body, fontSize: 14, lineHeight: 21, color: theme.colors.textSecondary, textAlign: 'center', marginTop: 10 },
-  noticeAmountBox: { width: '100%', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', backgroundColor: theme.colors.surfaceContainer, borderRadius: theme.radius.sm, padding: 14, marginTop: 18 },
+  noticeAmountBox: { width: '100%', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center',   backgroundColor: 'rgba(147, 147, 139, 0.1)', borderRadius: theme.radius.sm, padding: 14, marginTop: 18 },
   noticeAmountLabel: { fontFamily: theme.fonts.bodyMedium, fontSize: 13, color: theme.colors.textSecondary },
   noticeAmount: { fontFamily: theme.fonts.bodyBold, fontSize: 16, color: theme.colors.primary },
-
+  
   noticeActions: { width: '100%', flexDirection: 'row', justifyContent: 'space-between', marginTop: 22 },
   noticeButton: { flex: 1, height: 48, justifyContent: 'center', alignItems: 'center', backgroundColor: theme.colors.primary, borderRadius: 24 },
-  successNoticeButton: { backgroundColor: theme.colors.floralPink },
-  deleteNoticeButton: { backgroundColor: theme.colors.error },
+  
+  // ✨ BOTÃO DO MODAL DE SUCESSO ALTERADO PARA ROXO
+  successNoticeButton: { backgroundColor: theme.colors.lavender },
+  
+  deleteNoticeButton: { backgroundColor: theme.colors.error }, 
   noticeButtonText: { fontFamily: theme.fonts.bodyBold, fontSize: 14, color: theme.colors.white },
-
+  
   cancelDeleteButton: { flex: 1, height: 48, justifyContent: 'center', alignItems: 'center', backgroundColor: theme.colors.surfaceContainer, borderRadius: 24, marginRight: 8 },
   cancelDeleteText: { fontFamily: theme.fonts.bodyBold, fontSize: 14, color: theme.colors.primary },
 

@@ -3,103 +3,99 @@ import { View, Text, StyleSheet, TextInput, TouchableOpacity, KeyboardAvoidingVi
 import { MaterialIcons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { theme } from '../theme';
+import { Header } from '../components/Header';
 
 export default function Login() {
-  // Dados já preenchidos com a conta da Sofia
   const [email, setEmail] = useState('sofia@triflora.demo');
   const [password, setPassword] = useState('triflora2024');
 
   const handleLogin = () => {
-    // Como é um projeto demonstrativo, qualquer clique entra.
-    // Futuramente, aqui entrará a validação com o AsyncStorage.
+    // ✨ Substitui a rota do login pela rota das tabs
     router.replace('/(tabs)'); 
   };
 
   return (
-    <KeyboardAvoidingView 
-      style={styles.mainContainer} 
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-    >
-      <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
-        
-        <View style={styles.header}>
-          <Text style={styles.logo}>TRIFLORA</Text>
-          <Text style={styles.welcomeText}>Bem-vinda de volta 🌷</Text>
-          <Text style={styles.subText}>Entre para continuar sua experiência botânica.</Text>
-        </View>
+    <View style={styles.mainContainer}>
+      <Header />
+      
+      <KeyboardAvoidingView 
+        style={{ flex: 1 }} 
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      >
+        <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
+          
+          <View style={styles.header}>
+            <Text style={styles.welcomeText}>Bem-vinda de volta</Text>
+            <Text style={styles.subText}>Entre para continuar sua experiência botânica.</Text>
+          </View>
 
-        <View style={styles.formContainer}>
-          {/* Campo de E-mail */}
-          <View style={styles.inputGroup}>
-            <Text style={styles.label}>E-mail</Text>
-            <View style={styles.inputWrapper}>
-              <MaterialIcons name="email" size={20} color={theme.colors.textOutline} style={styles.inputIcon} />
-              <TextInput 
-                style={styles.input}
-                value={email}
-                onChangeText={setEmail}
-                keyboardType="email-address"
-                autoCapitalize="none"
-              />
+          <View style={styles.formContainer}>
+            <View style={styles.inputGroup}>
+              <Text style={styles.label}>E-mail</Text>
+              <View style={styles.inputWrapper}>
+                <MaterialIcons name="email" size={20} color={theme.colors.textOutline} style={styles.inputIcon} />
+                <TextInput 
+                  style={styles.input}
+                  value={email}
+                  onChangeText={setEmail}
+                  keyboardType="email-address"
+                  autoCapitalize="none"
+                />
+              </View>
             </View>
-          </View>
 
-          {/* Campo de Senha */}
-          <View style={styles.inputGroup}>
-            <Text style={styles.label}>Senha</Text>
-            <View style={styles.inputWrapper}>
-              <MaterialIcons name="lock" size={20} color={theme.colors.textOutline} style={styles.inputIcon} />
-              <TextInput 
-                style={styles.input}
-                value={password}
-                onChangeText={setPassword}
-                secureTextEntry
-              />
+            <View style={styles.inputGroup}>
+              <Text style={styles.label}>Senha</Text>
+              <View style={styles.inputWrapper}>
+                <MaterialIcons name="lock" size={20} color={theme.colors.textOutline} style={styles.inputIcon} />
+                <TextInput 
+                  style={styles.input}
+                  value={password}
+                  onChangeText={setPassword}
+                  secureTextEntry
+                />
+              </View>
             </View>
+
+            <TouchableOpacity style={styles.loginButton} onPress={handleLogin}>
+              <Text style={styles.loginButtonText}>Entrar</Text>
+            </TouchableOpacity>
+
+            <View style={styles.dividerContainer}>
+              <View style={styles.dividerLine} />
+              <Text style={styles.dividerText}>ou</Text>
+              <View style={styles.dividerLine} />
+            </View>
+
+            <TouchableOpacity style={styles.demoButton} onPress={handleLogin}>
+              <MaterialIcons name="spa" size={20} color={theme.colors.tertiary} />
+              <Text style={styles.demoButtonText}>Entrar como Sofia (Demo)</Text>
+            </TouchableOpacity>
           </View>
 
-          {/* Botão Entrar */}
-          <TouchableOpacity style={styles.loginButton} onPress={handleLogin}>
-            <Text style={styles.loginButtonText}>Entrar</Text>
-          </TouchableOpacity>
-
-          {/* Divisor */}
-          <View style={styles.dividerContainer}>
-            <View style={styles.dividerLine} />
-            <Text style={styles.dividerText}>ou</Text>
-            <View style={styles.dividerLine} />
+          <View style={styles.footer}>
+            <Text style={styles.footerText}>Não tem conta?</Text>
+            <TouchableOpacity onPress={() => router.push('/cadastro')}>
+              <Text style={styles.footerLink}> Criar conta</Text>
+            </TouchableOpacity>
           </View>
 
-          {/* Botão Entrar como Sofia */}
-          <TouchableOpacity style={styles.demoButton} onPress={handleLogin}>
-            <MaterialIcons name="spa" size={20} color={theme.colors.tertiary} />
-            <Text style={styles.demoButtonText}>Entrar como Sofia (Demo)</Text>
-          </TouchableOpacity>
-        </View>
+          <Text style={styles.warningText}>
+            Login demonstrativo. Os dados ficam apenas neste aparelho.
+          </Text>
 
-        <View style={styles.footer}>
-          <Text style={styles.footerText}>Não tem conta?</Text>
-          <TouchableOpacity onPress={() => router.push('/cadastro')}>
-            <Text style={styles.footerLink}> Criar conta</Text>
-          </TouchableOpacity>
-        </View>
-
-        <Text style={styles.warningText}>
-          ⚠️ Login demonstrativo — os dados ficam apenas neste aparelho.
-        </Text>
-
-      </ScrollView>
-    </KeyboardAvoidingView>
+        </ScrollView>
+      </KeyboardAvoidingView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   mainContainer: { flex: 1, backgroundColor: theme.colors.background },
-  scrollContent: { flexGrow: 1, justifyContent: 'center', padding: theme.spacing.margin },
+  scrollContent: { flexGrow: 1, justifyContent: 'flex-start', padding: theme.spacing.margin, paddingTop: 70 }, 
   
-  header: { alignItems: 'center', marginBottom: 40 },
-  logo: { fontFamily: theme.fonts.title, fontSize: 36, color: theme.colors.primary, letterSpacing: 2, marginBottom: 24 },
-  welcomeText: { fontFamily: theme.fonts.title, fontSize: 24, color: theme.colors.primary },
+  header: { alignItems: 'center', marginBottom: 32 },
+  welcomeText: { fontFamily: theme.fonts.title, fontSize: 26, color: theme.colors.primary },
   subText: { fontFamily: theme.fonts.body, fontSize: 14, color: theme.colors.textSecondary, marginTop: 8, textAlign: 'center' },
 
   formContainer: { width: '100%' },

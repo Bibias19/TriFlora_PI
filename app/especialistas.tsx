@@ -7,29 +7,29 @@ import { localImages } from '../data/localImages';
 
 const especialistasData = [
   {
-    id: '1',
+    id: 'specialist1',
     name: 'Marina Flores',
     specialty: 'Florista Sênior & Bouquets',
     experience: '10 anos de experiência',
-    image: localImages.specialist,
+    image: localImages.specialist1,
     description: 'Especialista em arranjos românticos e bouquets autorais.',
     phone: '5511999999999',
   },
   {
-    id: '2',
+    id: 'specialist2',
     name: 'Lucas Jardim',
     specialty: 'Paisagismo & Plantas',
     experience: '8 anos de experiência',
-    image: localImages.specialist,
+    image: localImages.specialist2,
     description: 'Cuida de plantas e cria composições para ambientes.',
     phone: '5511999999999',
   },
   {
-    id: '3',
+    id: 'specialist3',
     name: 'Camila Rosas',
     specialty: 'Decoração & Eventos',
     experience: '6 anos de experiência',
-    image: localImages.specialist,
+    image: localImages.specialist3,
     description: 'Especialista em decoração floral para festas e eventos.',
     phone: '5511999999999',
   },
@@ -66,7 +66,7 @@ export default function Especialistas() {
               activeOpacity={0.9}
             >
               <View style={styles.imageContainer}>
-                <Image source={esp.image} style={styles.image} />
+                <Image source={esp.image} style={styles.image} resizeMode="cover" />
               </View>
               
               <View style={styles.info}>
